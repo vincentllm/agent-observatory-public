@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.13.0"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check public source boundary
+        run: npm run check:public
+      - name: Validate Python ingest modules
+        run: python -m compileall -q ingest
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Build and test clean artifact
+        run: npm test
+      - name: Confirm synthetic build input
+        shell: bash
+        run: |
+          grep -R -q 'synthetic-example' dist
+          slash='/'
+          windows_users='Users'
+          absolute_path_pattern="(${slash}Users/[^/<[:space:]]+|${slash}home/[^/<[:space:]]+|${slash}mnt/[A-Za-z]/|[A-Za-z]:[\\\\/]+${windows_users}[\\\\/]+[^\\\\/[:space:]]+)"
+          if grep -R -l -E "${absolute_path_pattern}" dist; then
+            echo "Machine-specific path found in build artifact." >&2
+            exit 1
+          fi

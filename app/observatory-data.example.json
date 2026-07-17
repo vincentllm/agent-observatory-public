@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "mode": "synthetic-example",
+  "inventory": {
+    "codex": { "files": 1, "path": "<local-codex-data>" },
+    "kimi": { "files": 1, "path": "<local-kimi-data>" },
+    "evalProxy": { "available": false, "bytes": 0, "path": "<local-eval-data>" }
+  },
+  "summary": {
+    "tasks": 2,
+    "turns": 5,
+    "tools": 3,
+    "usage": {
+      "input": 8400,
+      "output": 1900,
+      "cacheRead": 12600,
+      "cacheWrite": 800,
+      "reasoning": 300,
+      "total": 23700
+    },
+    "timing": {
+      "agentDurationMs": 420000,
+      "toolDurationMs": 95000,
+      "modelDurationMs": 325000,
+      "netOutputTps": 5.8461538462
+    },
+    "bySource": [
+      { "source": "codex", "label": "Codex", "tasks": 1, "tokens": 14200 },
+      { "source": "kimi-code", "label": "Kimi Code", "tasks": 1, "tokens": 9500 }
+    ],
+    "byDay": [
+      { "day": "2025-12-30", "input": 5200, "output": 1200, "cache": 7800, "total": 14200 },
+      { "day": "2025-12-31", "input": 3200, "output": 700, "cache": 5600, "total": 9500 }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "synthetic:task-001",
+      "nativeSessionId": "synthetic-session-001",
+      "title": "Add validation to a sample API",
+      "source": "codex",
+      "sourceLabel": "Codex",
+      "model": "example-model-a",
+      "cwd": "<local-workspace>",
+      "project": "sample-api",
+      "startedAt": "2025-12-30T09:00:00.000Z",
+      "endedAt": "2025-12-30T09:04:30.000Z",
+      "state": "completed",
+      "outcome": "unknown",
+      "confidence": 0.75,
+      "turns": 3,
+      "tools": 2,
+      "events": 18,
+      "usage": {
+        "input": 5200,
+        "output": 1200,
+        "cacheRead": 7400,
+        "cacheWrite": 400,
+        "reasoning": 200,
+        "total": 14200
+      },
+      "timing": {
+        "agentDurationMs": 270000,
+        "toolDurationMs": 65000,
+        "modelDurationMs": 205000,
+        "netOutputTps": 5.8536585366,
+        "method": "synthetic-example"
+      },
+      "rawRef": "synthetic://task-001",
+      "parserVersion": "synthetic-v1"
+    },
+    {
+      "id": "synthetic:task-002",
+      "nativeSessionId": "synthetic-session-002",
+      "title": "Explain a test failure",
+      "source": "kimi-code",
+      "sourceLabel": "Kimi Code",
+      "model": "example-model-b",
+      "cwd": "<local-workspace>",
+      "project": "sample-tests",
+      "startedAt": "2025-12-31T10:00:00.000Z",
+      "endedAt": "2025-12-31T10:02:30.000Z",
+      "state": "observed",
+      "outcome": "unknown",
+      "confidence": 0.6,
+      "turns": 2,
+      "tools": 1,
+      "events": 11,
+      "usage": {
+        "input": 3200,
+        "output": 700,
+        "cacheRead": 5200,
+        "cacheWrite": 400,
+        "reasoning": 100,
+        "total": 9500
+      },
+      "timing": {
+        "agentDurationMs": 150000,
+        "toolDurationMs": 30000,
+        "modelDurationMs": 120000,
+        "netOutputTps": 5.8333333333,
+        "method": "synthetic-example"
+      },
+      "rawRef": "synthetic://task-002",
+      "parserVersion": "synthetic-v1"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "enabled": false,
+  "baseURL": "http://106.75.235.251:9000/v1",
+  "model": "minimax-m25",
+  "apiKeyEnv": "OBSERVATORY_LLM_API_KEY",
+  "maxTasksPerRun": 10,
+  "timeoutMs": 60000,
+  "sendRawTrajectory": false
+}
